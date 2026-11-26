@@ -1,0 +1,12 @@
+# Vivado project output
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.runs/
+*.gen/
+*.jou
+*.log
+*.str
+*.xpr
+.Xil/
