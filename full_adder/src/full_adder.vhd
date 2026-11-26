@@ -2,7 +2,7 @@
 -- Company: 
 -- Engineer: 
 -- 
--- Create Date: 26.11.2026 23:59:12
+-- Create Date: 27.11.2026 00:14:07
 -- Design Name: 
 -- Module Name: full_adder - Behavioral
 -- Project Name: 
