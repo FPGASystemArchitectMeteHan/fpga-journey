@@ -80,9 +80,9 @@ begin
         SW(15 downto 8) <= x"DD";       -- 221 =  425 
         wait for 10 ns;
 
-        SW(7 downto 0) <= x"FF";        -- 204
-        SW(15 downto 8) <= x"FF";       -- 221 =  425
-        BTNL <= '1'; 
+        SW(7 downto 0) <= x"FF";        -- Reached last value right now.
+        SW(15 downto 8) <= x"FF";       
+        BTNL <= '1';
         wait for 10 ns;
                 
         assert false
@@ -93,31 +93,3 @@ begin
     end process stimulus;
 
 end Behavioral;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
