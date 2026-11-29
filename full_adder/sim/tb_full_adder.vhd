@@ -90,7 +90,7 @@ begin
             wait for 20 ns;
         end loop;
                        
-        assert false        -- Assertion-based varification, Assertion'u kesinlikle ver demek
+        assert false        -- Assertion-based verification, Assertion'u kesinlikle ver demek
         report "SIM DONE"
         severity failure;   -- Simulasyonu durdurur. Stops the Simulation 
         
