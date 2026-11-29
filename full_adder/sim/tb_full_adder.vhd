@@ -15,17 +15,19 @@
 -- Revision:
 -- Revision 0.01 - File Created
 -- Additional Comments:
--- 
+--  We should give an initial value for inputs, if we do not outputs will be 'U' (Uninitialized)
 ----------------------------------------------------------------------------------
 
 -- Metehan GENCER 
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+--use ieee.std_logic_unsigned.all;
+--use ieee.std_logic_arith.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
+use IEEE.NUMERIC_STD.ALL;
 
 -- Uncomment the following library declaration if instantiating
 -- any Xilinx leaf cells in this code.
@@ -64,32 +66,49 @@ begin
     
     stimulus : process begin 
         
-        wait for 10 ns; 
-        
-        SW(7 downto 0) <= "10101010";  -- 170 
-        SW(15 downto 8) <= "11111111"; -- 255 = 425
-        BTNL <= '1';
-        wait for 10 ns;
+        SW <= x"0000";
         BTNL <= '0';
-
-        SW(7 downto 0) <= x"AA";
-        SW(15 downto 8) <= x"BB";       -- = 357
-        wait for 10 ns;
         
-        SW(7 downto 0) <= x"CC";        -- 204
-        SW(15 downto 8) <= x"DD";       -- 221 =  425 
-        wait for 10 ns;
-
-        SW(7 downto 0) <= x"FF";        -- Reached last value right now.
-        SW(15 downto 8) <= x"FF";       
+        wait for 20 ns;
+        
+        SW <= x"1234";
         BTNL <= '1';
-        wait for 10 ns;
-                
-        assert false
+
+        wait for 20 ns;
+        
+        for i in 0 to 255 loop 
+            SW(7 downto 0) <= std_logic_vector(unsigned(SW(7 downto 0)) + 1);
+            SW(15 downto 8) <= std_logic_vector(unsigned(SW(15 downto 8)) + 2);
+            BTNL <= not BTNL;
+            wait for 20 ns;
+        end loop;
+
+        for i in 0 to 255 loop 
+            SW(7 downto 0) <= std_logic_vector(unsigned(SW(7 downto 0)) - 1); 
+            SW(15 downto 8) <= std_logic_vector(unsigned(SW(15 downto 8)) - 2);
+            BTNL <= not BTNL;
+            wait for 20 ns;
+        end loop;
+                       
+        assert false        -- Assertion-based varification, Assertion'u kesinlikle ver demek
         report "SIM DONE"
-        severity note;
-        wait;
+        severity failure;   -- Simulasyonu durdurur. Stops the Simulation 
         
     end process stimulus;
 
 end Behavioral;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
