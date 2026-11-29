@@ -33,12 +33,91 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use UNISIM.VComponents.all;
 
 entity tb_full_adder is
---  Port ( );
 end tb_full_adder;
 
 architecture Behavioral of tb_full_adder is
 
+    -- Inputs
+    signal SW   : std_logic_vector(15 downto 0) := (others => '0');
+    signal BTNL : std_logic := '0';
+    
+    -- Output
+    signal LED  : std_logic_vector(8 downto 0); 
+    
+    constant N : integer := 8;
+
 begin
 
+    -----------------------------------------------------------------------
+    -- Device Under Test 
+    -----------------------------------------------------------------------
+    DUT: entity work.top 
+    generic map (N => N)
+    port map(
+        SW => SW, 
+        BTNL => BTNL, 
+        LED => LED);
+        
+    ------------------------------------------------------------------------
+    -- Stimulus and checking
+    ------------------------------------------------------------------------
+    
+    stimulus : process begin 
+        
+        wait for 10 ns; 
+        
+        SW(7 downto 0) <= "10101010";  -- 170 
+        SW(15 downto 8) <= "11111111"; -- 255 = 425
+        BTNL <= '1';
+        wait for 10 ns;
+        BTNL <= '0';
+
+        SW(7 downto 0) <= x"AA";
+        SW(15 downto 8) <= x"BB";       -- = 357
+        wait for 10 ns;
+        
+        SW(7 downto 0) <= x"CC";        -- 204
+        SW(15 downto 8) <= x"DD";       -- 221 =  425 
+        wait for 10 ns;
+
+        SW(7 downto 0) <= x"FF";        -- 204
+        SW(15 downto 8) <= x"FF";       -- 221 =  425
+        BTNL <= '1'; 
+        wait for 10 ns;
+                
+        assert false
+        report "SIM DONE"
+        severity note;
+        wait;
+        
+    end process stimulus;
 
 end Behavioral;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
