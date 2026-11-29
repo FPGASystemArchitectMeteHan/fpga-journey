@@ -1,6 +1,6 @@
 ----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
+-- Company: EmbeddedTech Solutions -- Great Engineering 
+-- Engineer: Metehan GENCER 
 -- 
 -- Create Date: 30.11.2026 00:40:19
 -- Design Name: 
@@ -17,8 +17,6 @@
 -- Additional Comments:
 -- 
 ----------------------------------------------------------------------------------
-
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
