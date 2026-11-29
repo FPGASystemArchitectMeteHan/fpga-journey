@@ -1,6 +1,6 @@
 ----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
+-- Company: EmbeddedTexh Solutions -- Great Engineering 
+-- Engineer: Metehan GENCER 
 -- 
 -- Create Date: 27.11.2026 00:14:07
 -- Design Name: 
@@ -15,11 +15,12 @@
 -- Revision:
 -- Revision 0.01 - File Created
 -- Additional Comments:
--- 
-----------------------------------------------------------------------------------
-
+--  As a rule of thumb, it should be indicated with _i and _o all outputs and inputs. 
+--  Do not need for this code but needed for large code.
+--  This code is infer a Combinational Circuit which is determined outputs with inputs combinations.
+--  VHDL is a Case-insensitive.
+---------------------------------------------------------------------------------
 -- Metehan GENCER  
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
@@ -33,12 +34,49 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use UNISIM.VComponents.all;
 
 entity full_adder is
---  Port ( );
+    Port (
+        a_i     : in std_logic;
+        b_i     : in std_logic;
+        carry_i : in std_logic;
+        sum_o   : out std_logic;
+        carry_o : out std_logic);
 end full_adder;
 
 architecture Behavioral of full_adder is
 
+    -- Signals 
+    signal first_sum    : std_logic := '0';
+    signal first_carry  : std_logic := '0';
+    signal second_carry : std_logic := '0';
+    
 begin
 
+    -- a + b
+   first_ha : entity work.half_adder 
+    port map(
+        a_i     => a_i,
+        b_i     => b_i,
+        sum_o   => first_sum,
+        carry_o => first_carry);
 
+    -- a + b + cin
+   second_ha : entity work.half_adder 
+    port map(
+        a_i     => first_sum,           -- a_i => first_sum : modül giriþi => 
+        b_i     => carry_i,
+        sum_o   => sum_o,
+        carry_o => second_carry);
+           
+   -- Concurrent signal assignment 
+   carry_o <= first_carry or second_carry;
+   
 end Behavioral;
+
+
+
+
+
+
+
+
+
