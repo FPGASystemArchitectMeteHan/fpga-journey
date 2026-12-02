@@ -53,7 +53,7 @@ architecture Behavioral of top is
      
 begin
 
-    -- Cýncurrent signal Assignment 
+    -- Concurrent signal Assignment 
      counter <= counter_int;
                
     -- Combinational Logic Assignment 
