@@ -122,22 +122,3 @@ begin
     end process STIM_PROC;
     
 end Behavioral;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
