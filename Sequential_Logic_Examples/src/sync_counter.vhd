@@ -72,26 +72,3 @@ begin
     end process MAIN_PROC;
 
 end Behavioral_rtl;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-

@@ -99,33 +99,3 @@ begin
            
         end process stim_proc;
 end Behavioral;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
