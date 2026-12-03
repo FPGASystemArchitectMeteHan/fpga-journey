@@ -95,7 +95,16 @@ begin
                 
            -- Re-enable and verify 8-bit wrap-around (255 -> 0)
            en <= '1';
-           
-           
+           for i in 6 to 256 loop
+                wait until rising_edge(clk);               
+           end loop;
+           wait for 1 ns;
+           assert count = x"00"
+                report "FAIL: Counter did not wrap around to 0x00 after 255"
+                severity error;
+                
+           report "PASS: All sync_counter checks succeeded." severity note;
+           sim_done <= true;
+           wait;
         end process stim_proc;
 end Behavioral;
