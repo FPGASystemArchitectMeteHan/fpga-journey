@@ -41,6 +41,9 @@ architecture Behavioral of decoder2to4 is
 begin
     
     process(en, sel) begin
+        
+        y <= "0000";
+        
         if en = '1' then 
             case sel is 
                 when "00" => 

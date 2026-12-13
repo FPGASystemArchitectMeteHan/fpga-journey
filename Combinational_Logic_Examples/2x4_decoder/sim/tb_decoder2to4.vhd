@@ -69,7 +69,6 @@ begin
          assert y = "1000"
             report "Decode 11 failed" severity error;
  
- 
         en <= '0';
         tick;
         assert y = "0000"
