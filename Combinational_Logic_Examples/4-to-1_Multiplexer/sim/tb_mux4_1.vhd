@@ -84,36 +84,3 @@ begin
        wait;
     end process stim_proc;
 end Behavioral;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
