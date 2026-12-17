@@ -74,6 +74,7 @@ begin
                     when others => exp_y := d3;
                 end case;
                 
+                -- Assertion-Based Verification
                 assert y = exp_y
                     report "FAIL: sel=" & integer'image(s_idx) & " vec=" & integer'image(vec_idx) & " expected y=" & std_logic'image(exp_y) & " got y=" & std_logic'image(y)
                     severity error;
